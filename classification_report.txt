@@ -1,0 +1,8 @@
+                           precision    recall  f1-score   support
+
+               Continuing       0.96      0.66      0.79       940
+At Risk / Dropout Outcome       0.10      0.60      0.18        60
+
+                 accuracy                           0.66      1000
+                macro avg       0.53      0.63      0.48      1000
+             weighted avg       0.91      0.66      0.75      1000
