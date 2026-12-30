@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSupport | Single Student Lookup</title>
+
+<link rel="stylesheet" href="css/dashboard-saas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- WHITE SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-left">
+            <div class="brand-icon">🎓</div>
+            <span>EduSupport</span>
+        </div>
+        <span class="collapse-btn">‹</span>
+    </div>
+
+    <nav class="nav-list">
+        <a href="overall-students.html" class="nav-item">
+            <span class="nav-item-left">🏠 Overall View</span>
+        </a>
+
+        <a href="student-lookup.html" class="sidebar-lookup-btn active">
+            <span>🔍</span>
+            <span>Single Student Lookup</span>
+        </a>
+
+        <a href="overall-students.html#risk-cards" class="nav-item">
+            <span class="nav-item-left">👥 Students</span>
+            <span>▾</span>
+        </a>
+        <div class="nav-sublist">
+            <a href="overall-students.html" class="nav-subitem">Overview</a>
+            <a href="overall-students.html#risk-cards" class="nav-subitem">Risk Summary</a>
+            <a href="overall-students.html#dept-table" class="nav-subitem">Department List</a>
+        </div>
+
+        <a href="overall-students.html#dept-charts" class="nav-item">
+            <span class="nav-item-left">📊 Department Charts</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-lookup">
+        <label for="sidebarIdInput">Quick Student ID Lookup</label>
+        <form class="sidebar-lookup-form" id="sidebarLookupForm">
+            <input type="text" id="sidebarIdInput" placeholder="e.g. STU101" autocomplete="off">
+            <button type="submit">Go</button>
+        </form>
+    </div>
+</aside>
+
+<!-- RIGHT WORKSPACE -->
+<div class="workspace">
+
+    <header class="topbar">
+        <div class="breadcrumb">
+            <span>Students</span>
+            <span>›</span>
+            <strong>Single Student Lookup</strong>
+        </div>
+
+        <div class="topbar-right">
+            <div class="top-search">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="topSearchInput"
+                    placeholder="Search Student ID (e.g. STU101)"
+                    autocomplete="off"
+                >
+                <span class="kbd-hint">Ctrl + K</span>
+            </div>
+            <button class="icon-btn" title="Notifications">🔔</button>
+            <div class="teacher-chip">
+                <span class="dot">👨‍🏫</span>
+                <span>Teacher</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="page-header-row">
+            <div class="page-title">
+                <h1>Single Student Lookup</h1>
+                <p>Enter any Student ID from <strong>STU101</strong> to <strong>STU3100</strong> (3,000 frontend records).</p>
+            </div>
+            <a href="overall-students.html" class="switch-btn">← Back to Overall View</a>
+        </div>
+
+        <!-- SEARCH PANEL -->
+        <section class="card-panel">
+            <form class="lookup-bar" id="studentLookupForm">
+                <input
+                    type="text"
+                    id="studentIdInput"
+                    placeholder="Enter Student ID (e.g., STU101)"
+                    autocomplete="off"
+                >
+                <button type="submit">View Student Data</button>
+            </form>
+
+            <div class="sample-chips" id="sampleChipsContainer">
+                <span>Sample Student IDs:</span>
+                <button type="button" class="chip-btn" data-id="STU101">STU101</button>
+                <button type="button" class="chip-btn" data-id="STU102">STU102</button>
+                <button type="button" class="chip-btn" data-id="STU103">STU103</button>
+                <button type="button" class="chip-btn" data-id="STU104">STU104</button>
+                <button type="button" class="chip-btn" data-id="STU105">STU105</button>
+                <button type="button" class="chip-btn" data-id="STU1000">STU1000</button>
+                <button type="button" class="chip-btn" data-id="STU2000">STU2000</button>
+                <button type="button" class="chip-btn" data-id="STU3100">STU3100</button>
+            </div>
+        </section>
+
+        <!-- ERROR MESSAGE -->
+        <div id="errorBox" style="display:none; margin-bottom:20px;"></div>
+
+        <!-- STUDENT PROFILE & METRICS -->
+        <div id="studentDetailView">
+            <section class="card-panel">
+                <div class="student-banner">
+                    <div class="student-identity">
+                        <div class="student-avatar" id="studentInitials">AS</div>
+                        <div>
+                            <h2 id="studentNameTitle">Aarav Sharma (STU101)</h2>
+                            <p id="studentMeta">Computer Science · Semester 5</p>
+                        </div>
+                    </div>
+                    <span class="risk-pill risk-high" id="studentRiskBadge">High Risk</span>
+                </div>
+
+                <div class="student-advice" id="studentSupportNote"></div>
+            </section>
+
+            <!-- 4 KPI CARDS FOR THIS STUDENT -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-label-wrap">
+                            <div class="kpi-icon">📅</div>
+                            <span class="kpi-title">Attendance</span>
+                        </div>
+                        <span class="kpi-pill">This semester</span>
+                    </div>
+                    <div class="kpi-mid">
+                        <span class="kpi-value" id="metricAttendance">68%</span>
+                    </div>
+                    <div class="kpi-sub">Minimum required: 75%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-label-wrap">
+                            <div class="kpi-icon">🎓</div>
+                            <span class="kpi-title">Current CGPA</span>
+                        </div>
+                        <span class="kpi-pill">Academic</span>
+                    </div>
+                    <div class="kpi-mid">
+                        <span class="kpi-value" id="metricGpa">6.4 / 10</span>
+                    </div>
+                    <div class="kpi-sub">Cumulative grade point</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-label-wrap">
+                            <div class="kpi-icon">📝</div>
+                            <span class="kpi-title">Assignments</span>
+                        </div>
+                        <span class="kpi-pill">Submitted</span>
+                    </div>
+                    <div class="kpi-mid">
+                        <span class="kpi-value" id="metricAssignments">62%</span>
+                    </div>
+                    <div class="kpi-sub">Coursework completion</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <div class="kpi-label-wrap">
+                            <div class="kpi-icon">👨‍🏫</div>
+                            <span class="kpi-title">Assigned Mentor</span>
+                        </div>
+                        <span class="kpi-pill">Faculty</span>
+                    </div>
+                    <div class="kpi-mid">
+                        <span class="kpi-value" id="metricMentor" style="font-size:1.15rem;">Dr. Kavita Rao</span>
+                    </div>
+                    <div class="kpi-sub">Academic advisor</div>
+                </div>
+            </section>
+
+            <!-- INDIVIDUAL STUDENT CHARTS -->
+            <section class="charts-equal-col">
+                <div class="card-panel" style="margin-bottom:0;">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Monthly Attendance Trend</h2>
+                            <p>6-month attendance history for this student</p>
+                        </div>
+                    </div>
+                    <div class="chart-area">
+                        <canvas id="studentAttendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card-panel" style="margin-bottom:0;">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Subject Performance</h2>
+                            <p>Latest assessment scores by subject</p>
+                        </div>
+                    </div>
+                    <div class="chart-area">
+                        <canvas id="studentSubjectsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="js/students-data.js"></script>
+<script>
+const studentIdInput = document.getElementById("studentIdInput");
+const topSearchInput = document.getElementById("topSearchInput");
+const sidebarIdInput = document.getElementById("sidebarIdInput");
+const errorBox = document.getElementById("errorBox");
+const detailView = document.getElementById("studentDetailView");
+
+const attendanceChart = new Chart(document.getElementById("studentAttendanceChart"), {
+    type: "line",
+    data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        datasets: [{
+            label: "Attendance (%)",
+            data: [],
+            borderColor: "#6d28d9",
+            backgroundColor: "rgba(124, 58, 237, 0.14)",
+            fill: true,
+            tension: 0.38,
+            pointRadius: 5,
+            pointBackgroundColor: "#6d28d9"
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { min: 0, max: 100 } }
+    }
+});
+
+const subjectsChart = new Chart(document.getElementById("studentSubjectsChart"), {
+    type: "bar",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Score (%)",
+            data: [],
+            backgroundColor: ["#5b21b6", "#7c3aed", "#8b5cf6", "#a78bfa"],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { min: 0, max: 100 }
+        }
+    }
+});
+
+function showStudent(rawId) {
+    const id = rawId.trim().toUpperCase();
+    studentIdInput.value = id;
+    topSearchInput.value = id;
+    sidebarIdInput.value = id;
+
+    document.querySelectorAll(".chip-btn").forEach(function (chip) {
+        chip.classList.toggle("active", chip.getAttribute("data-id") === id);
+    });
+
+    if (!id) {
+        detailView.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.innerHTML = `<div class="error-box">Please enter a Student ID (for example: STU101).</div>`;
+        return;
+    }
+
+    const student = window.STUDENTS_DB[id];
+    if (!student) {
+        detailView.style.display = "none";
+        errorBox.style.display = "block";
+        errorBox.innerHTML = `<div class="error-box">No student found with ID <strong>"${id}"</strong>. Try any ID from STU101 to STU3100.</div>`;
+        return;
+    }
+
+    errorBox.style.display = "none";
+    detailView.style.display = "block";
+
+    const initials = student.name
+        .split(" ")
+        .map(function (part) { return part[0]; })
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+    document.getElementById("studentInitials").textContent = initials;
+    document.getElementById("studentNameTitle").textContent = `${student.name} (${student.id})`;
+    document.getElementById("studentMeta").textContent = `${student.department} · ${student.semester}`;
+
+    const badge = document.getElementById("studentRiskBadge");
+    badge.textContent = `${student.risk} Risk`;
+    badge.className = `risk-pill risk-${student.risk.toLowerCase()}`;
+
+    document.getElementById("studentSupportNote").innerHTML = `<strong>Academic Support Note:</strong> ${student.note}`;
+    document.getElementById("metricAttendance").textContent = `${student.attendance}%`;
+    document.getElementById("metricGpa").textContent = student.gpa;
+    document.getElementById("metricAssignments").textContent = `${student.assignments}%`;
+    document.getElementById("metricMentor").textContent = student.mentor;
+
+    attendanceChart.data.datasets[0].data = student.monthlyAttendance;
+    attendanceChart.update();
+
+    subjectsChart.data.labels = student.subjectScores.map(function (item) { return item.subject; });
+    subjectsChart.data.datasets[0].data = student.subjectScores.map(function (item) { return item.score; });
+    subjectsChart.update();
+}
+
+document.getElementById("studentLookupForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    showStudent(studentIdInput.value);
+});
+
+document.getElementById("sidebarLookupForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    showStudent(sidebarIdInput.value);
+});
+
+topSearchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        showStudent(topSearchInput.value);
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        topSearchInput.focus();
+        topSearchInput.select();
+    }
+});
+
+document.querySelectorAll(".chip-btn").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+        showStudent(chip.getAttribute("data-id"));
+    });
+});
+
+// Load Student ID from URL (?id=STU102) or default to STU101
+const params = new URLSearchParams(window.location.search);
+showStudent(params.get("id") || "STU101");
+</script>
+
+</body>
+</html>

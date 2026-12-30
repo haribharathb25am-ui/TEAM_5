@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSupport | Overall Student View</title>
+
+<link rel="stylesheet" href="css/dashboard-saas.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- WHITE SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <div class="brand-left">
+            <div class="brand-icon">🎓</div>
+            <span>EduSupport</span>
+        </div>
+        <span class="collapse-btn">‹</span>
+    </div>
+
+    <nav class="nav-list">
+        <a href="overall-students.html" class="nav-item active">
+            <span class="nav-item-left">🏠 Overall View</span>
+        </a>
+
+        <a href="student-lookup.html" class="sidebar-lookup-btn">
+            <span>🔍</span>
+            <span>Single Student Lookup</span>
+        </a>
+
+        <a href="#risk-cards" class="nav-item">
+            <span class="nav-item-left">👥 Students</span>
+            <span>▾</span>
+        </a>
+        <div class="nav-sublist">
+            <a href="overall-students.html" class="nav-subitem active">Overview</a>
+            <a href="#risk-cards" class="nav-subitem">Risk Summary</a>
+            <a href="#dept-table" class="nav-subitem">Department List</a>
+        </div>
+
+        <a href="#dept-charts" class="nav-item">
+            <span class="nav-item-left">📊 Department Charts</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-lookup">
+        <label for="sidebarIdInput">Quick Student ID Lookup</label>
+        <form class="sidebar-lookup-form" id="sidebarLookupForm">
+            <input type="text" id="sidebarIdInput" placeholder="e.g. STU101" autocomplete="off">
+            <button type="submit">Go</button>
+        </form>
+    </div>
+</aside>
+
+<!-- RIGHT WORKSPACE -->
+<div class="workspace">
+
+    <header class="topbar">
+        <div class="breadcrumb">
+            <span>Dashboard</span>
+            <span>›</span>
+            <strong>Overall Student View</strong>
+        </div>
+
+        <div class="topbar-right">
+            <div class="top-search">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="topSearchInput"
+                    placeholder="Find Student ID (Enter)"
+                    autocomplete="off"
+                >
+                <span class="kbd-hint">Ctrl + K</span>
+            </div>
+            <button class="icon-btn" title="Notifications">🔔</button>
+            <div class="teacher-chip">
+                <span class="dot">👨‍🏫</span>
+                <span>Teacher</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="page-header-row">
+            <div class="page-title">
+                <h1>Overall Student View</h1>
+                <p>Monitor total student enrollment, High / Medium / Low risk summary, and department-wise analytics.</p>
+            </div>
+            <a href="student-lookup.html" class="switch-btn">🔍 Open Single Student Lookup →</a>
+        </div>
+
+        <!-- KPI CARDS ROW 1 -->
+        <section class="kpi-grid" id="risk-cards">
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">👥</div>
+                        <span class="kpi-title">Total Students</span>
+                    </div>
+                    <span class="kpi-pill">All-time ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiTotalStudents">3,000</span>
+                    <span class="trend up">↑ 4%</span>
+                </div>
+                <div class="kpi-sub" id="kpiTotalSub">Across 10 departments</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">⚠️</div>
+                        <span class="kpi-title">High Risk</span>
+                    </div>
+                    <span class="kpi-pill">This semester ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiHighRisk">509</span>
+                    <span class="trend down" id="kpiHighPct">17%</span>
+                </div>
+                <div class="kpi-sub">Priority mentor intervention</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">📌</div>
+                        <span class="kpi-title">Medium Risk</span>
+                    </div>
+                    <span class="kpi-pill">This semester ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiMediumRisk">898</span>
+                    <span class="trend warn" id="kpiMediumPct">30%</span>
+                </div>
+                <div class="kpi-sub">Needs regular follow-up</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">✅</div>
+                        <span class="kpi-title">Low Risk</span>
+                    </div>
+                    <span class="kpi-pill">This semester ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiLowRisk">1,593</span>
+                    <span class="trend up" id="kpiLowPct">53%</span>
+                </div>
+                <div class="kpi-sub">On track academically</div>
+            </div>
+        </section>
+
+        <!-- KPI CARDS ROW 2 -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">📅</div>
+                        <span class="kpi-title">Avg Attendance</span>
+                    </div>
+                    <span class="kpi-pill">This semester ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiAvgAttendance">82%</span>
+                    <span class="trend up">↑ 2%</span>
+                </div>
+                <div class="kpi-sub">vs last semester</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">🎓</div>
+                        <span class="kpi-title">Retention Rate</span>
+                    </div>
+                    <span class="kpi-pill">Last year ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiRetentionRate">96%</span>
+                    <span class="trend up">↑ 1%</span>
+                </div>
+                <div class="kpi-sub">vs 2025 academic year</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">🏫</div>
+                        <span class="kpi-title">Departments</span>
+                    </div>
+                    <span class="kpi-pill">Active ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiDeptCount">10</span>
+                    <span class="trend up">100%</span>
+                </div>
+                <div class="kpi-sub">Monitored departments</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <div class="kpi-label-wrap">
+                        <div class="kpi-icon">📘</div>
+                        <span class="kpi-title">Support Plans</span>
+                    </div>
+                    <span class="kpi-pill">This month ⌄</span>
+                </div>
+                <div class="kpi-mid">
+                    <span class="kpi-value" id="kpiSupportPlans">509</span>
+                    <span class="trend up">↑ 6%</span>
+                </div>
+                <div class="kpi-sub">Active mentoring cases</div>
+            </div>
+        </section>
+
+        <!-- DEPARTMENT-WISE CHARTS -->
+        <section class="charts-two-col" id="dept-charts">
+            <div class="card-panel" style="margin-bottom:0;">
+                <div class="panel-head">
+                    <div>
+                        <h2>Department-wise Risk Comparison</h2>
+                        <p>High, Medium, and Low risk counts per department</p>
+                    </div>
+                    <div class="filter-tabs" id="deptFilterTabs">
+                        <button type="button" class="filter-tab active" data-mode="all">All</button>
+                        <button type="button" class="filter-tab" data-mode="high">High Risk</button>
+                        <button type="button" class="filter-tab" data-mode="medium">Medium Risk</button>
+                        <button type="button" class="filter-tab" data-mode="low">Low Risk</button>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <canvas id="deptComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card-panel" style="margin-bottom:0;">
+                <div class="panel-head">
+                    <div>
+                        <h2>Risk Distribution</h2>
+                        <p id="riskShareSubtitle">Share of 3,000 students</p>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <canvas id="riskShareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPARTMENT SUMMARY TABLE -->
+        <section class="card-panel" id="dept-table">
+            <div class="panel-head">
+                <div>
+                    <h2>Department Risk Overview</h2>
+                    <p>Breakdown across all 10 departments</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Total Students</th>
+                            <th>High Risk</th>
+                            <th>Medium Risk</th>
+                            <th>Low Risk</th>
+                            <th>Risk Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deptTableBody">
+                        <tr><td colspan="6">Loading departments...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/students-data.js"></script>
+<script>
+let allDatasets = [
+    { label: "High Risk", data: [], backgroundColor: "#5b21b6", borderRadius: 5 },
+    { label: "Medium Risk", data: [], backgroundColor: "#8b5cf6", borderRadius: 5 },
+    { label: "Low Risk", data: [], backgroundColor: "#ddd6fe", borderRadius: 5 }
+];
+
+const deptChart = new Chart(document.getElementById("deptComparisonChart"), {
+    type: "bar",
+    data: { labels: [], datasets: allDatasets },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom" } },
+        scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true }
+        }
+    }
+});
+
+const riskShareChart = new Chart(document.getElementById("riskShareChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["High Risk", "Medium Risk", "Low Risk"],
+        datasets: [{
+            data: [0, 0, 0],
+            backgroundColor: ["#5b21b6", "#8b5cf6", "#ddd6fe"],
+            borderColor: "#ffffff",
+            borderWidth: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "66%",
+        plugins: { legend: { position: "bottom" } }
+    }
+});
+
+document.querySelectorAll("#deptFilterTabs .filter-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+        document.querySelectorAll("#deptFilterTabs .filter-tab").forEach(function (t) {
+            t.classList.remove("active");
+        });
+        tab.classList.add("active");
+
+        const mode = tab.getAttribute("data-mode");
+        if (mode === "all") deptChart.data.datasets = allDatasets;
+        if (mode === "high") deptChart.data.datasets = [allDatasets[0]];
+        if (mode === "medium") deptChart.data.datasets = [allDatasets[1]];
+        if (mode === "low") deptChart.data.datasets = [allDatasets[2]];
+        deptChart.update();
+    });
+});
+
+function renderOverview() {
+    const data = window.OVERVIEW_DATA;
+    const s = data.summary;
+    const depts = data.departments;
+    const tbody = document.getElementById("deptTableBody");
+
+    document.getElementById("kpiTotalStudents").textContent = s.totalStudents.toLocaleString();
+    document.getElementById("kpiTotalSub").textContent = `Across ${s.departmentCount} departments`;
+    document.getElementById("riskShareSubtitle").textContent = `Share of ${s.totalStudents.toLocaleString()} students`;
+    document.getElementById("kpiHighRisk").textContent = s.highRisk.toLocaleString();
+    document.getElementById("kpiMediumRisk").textContent = s.mediumRisk.toLocaleString();
+    document.getElementById("kpiLowRisk").textContent = s.lowRisk.toLocaleString();
+
+    document.getElementById("kpiHighPct").textContent = `${Math.round((s.highRisk / s.totalStudents) * 100)}%`;
+    document.getElementById("kpiMediumPct").textContent = `${Math.round((s.mediumRisk / s.totalStudents) * 100)}%`;
+    document.getElementById("kpiLowPct").textContent = `${Math.round((s.lowRisk / s.totalStudents) * 100)}%`;
+
+    document.getElementById("kpiAvgAttendance").textContent = s.avgAttendance;
+    document.getElementById("kpiRetentionRate").textContent = s.retentionRate;
+    document.getElementById("kpiDeptCount").textContent = s.departmentCount;
+    document.getElementById("kpiSupportPlans").textContent = s.supportPlans.toLocaleString();
+
+    deptChart.data.labels = depts.map(function (d) { return d.code; });
+    allDatasets[0].data = depts.map(function (d) { return d.high_risk; });
+    allDatasets[1].data = depts.map(function (d) { return d.medium_risk; });
+    allDatasets[2].data = depts.map(function (d) { return d.low_risk; });
+    deptChart.update();
+
+    riskShareChart.data.labels = [
+        `High Risk (${s.highRisk.toLocaleString()})`,
+        `Medium Risk (${s.mediumRisk.toLocaleString()})`,
+        `Low Risk (${s.lowRisk.toLocaleString()})`
+    ];
+    riskShareChart.data.datasets[0].data = [s.highRisk, s.mediumRisk, s.lowRisk];
+    riskShareChart.update();
+
+    tbody.innerHTML = depts
+        .map(function (d) {
+            const pillClass = d.risk_status.toLowerCase() === "high" ? "risk-high" : "risk-medium";
+            return `
+                <tr>
+                    <td>${d.name}</td>
+                    <td>${d.total_students}</td>
+                    <td>${d.high_risk}</td>
+                    <td>${d.medium_risk}</td>
+                    <td>${d.low_risk}</td>
+                    <td><span class="risk-pill ${pillClass}">${d.risk_status}</span></td>
+                </tr>`;
+        })
+        .join("");
+}
+
+renderOverview();
+
+// Topbar Student ID quick jump to Single Student Lookup page
+const topSearchInput = document.getElementById("topSearchInput");
+topSearchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        const id = topSearchInput.value.trim().toUpperCase();
+        if (id) {
+            window.location.href = `student-lookup.html?id=${encodeURIComponent(id)}`;
+        }
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        topSearchInput.focus();
+        topSearchInput.select();
+    }
+});
+
+document.getElementById("sidebarLookupForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const id = document.getElementById("sidebarIdInput").value.trim().toUpperCase();
+    if (id) {
+        window.location.href = `student-lookup.html?id=${encodeURIComponent(id)}`;
+    } else {
+        window.location.href = "student-lookup.html";
+    }
+});
+</script>
+
+</body>
+</html>
