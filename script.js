@@ -176,3 +176,67 @@ notificationBell.addEventListener("click", () => {
 });
 
 updateNotificationCount();
+
+/* ===== SCROLL SPY NAVIGATION ===== */
+
+const scrollSections = document.querySelectorAll(
+    ".main-content section[id]"
+);
+
+const scrollLinks = document.querySelectorAll(
+    ".sidebar nav a"
+);
+
+window.addEventListener("scroll", () => {
+
+    let currentSection = "dashboard";
+
+    scrollSections.forEach(section => {
+
+        const sectionTop =
+            section.getBoundingClientRect().top;
+
+        if (sectionTop <= 150) {
+            currentSection = section.id;
+        }
+
+    });
+
+    // Highlight last section at page bottom
+    if (
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        currentSection =
+            scrollSections[scrollSections.length - 1].id;
+    }
+
+    scrollLinks.forEach(link => {
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") ===
+            "#" + currentSection
+        );
+
+    });
+
+});
+/* ===== ACADEMIC SUPPORT BUTTONS ===== */
+
+document.getElementById("viewResources")
+.addEventListener("click", () => {
+    alert("Learning resources coming soon!");
+});
+
+document.getElementById("viewAttendance")
+.addEventListener("click", () => {
+    document.getElementById("attendance")
+    .scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("contactMentor")
+.addEventListener("click", () => {
+    alert("Mentor guidance coming soon!");
+});
