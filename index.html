@@ -1,469 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduTrack AI | Student Dashboard</title>
-    <link rel="stylesheet" href="style.css">
 
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <title>Student Support System | Login</title>
+
+    <link rel="stylesheet" href="css/login.css">
 
 </head>
+
 <body>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+    <div class="login-container">
 
-        <div class="logo">
-            <h2>EduTrack AI</h2>
-            <p>Student Success System</p>
-        </div>
+        <!-- Left Section -->
 
-        
-            
-<nav>
-    <a href="#dashboard" class="active">
-        <i data-lucide="layout-dashboard"></i>
-        Dashboard
-    </a>
+        <div class="left-section">
 
-    <a href="#profile">
-        <i data-lucide="user-round"></i>
-        My Profile
-    </a>
-
-    <a href="#attendance">
-        <i data-lucide="calendar-check"></i>
-        Attendance
-    </a>
-
-    <a href="#performance">
-        <i data-lucide="chart-no-axes-combined"></i>
-        Academic Performance
-    </a>
-
-    <a href="#cgpa">
-        <i data-lucide="chart-column"></i>
-        CGPA Analysis
-    </a>
-
-    <a href="#risk">
-        <i data-lucide="shield-alert"></i>
-        Risk Analysis
-    </a>
-
-    <a href="#support">
-        <i data-lucide="graduation-cap"></i>
-        Academic Support
-    </a>
-
-    <a href="#notifications">
-        <i data-lucide="bell"></i>
-        Notifications
-    </a>
-</nav>
-
-
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content" id="dashboard">
-
-        <header class="topbar">
-            <h2>Student Dashboard</h2>
-            
-<div class="topbar-actions">
-
-    <button class="notification-bell" id="notificationBell"
-            aria-label="View notifications">
-        <i data-lucide="bell"></i>
-        <span id="notificationCount">4</span>
-    </button>
-
-    <div class="profile">
-        <i data-lucide="user-round"></i>
-        Student
-    </div>
-
-</div>
-
-        </header>
-
-        <!-- Welcome Section -->
-        <section class="welcome">
-            <h1>Welcome, Student!</h1>
-            <p>Track your performance and improve your academic journey.</p>
-        </section>
-
-        <section class="student-profile" id="profile">
-
-    <h2>My Profile</h2>
-
-    <div class="profile-header">
-
-        <div class="profile-avatar">
-            <i data-lucide="user-round"></i>
-        </div>
-
-        <div>
-            <h2>Student Name</h2>
-            <p>B.E. Computer Science - AIML</p>
-            <span class="student-status">Active Student</span>
-        </div>
-
-    </div>
-
-    <div class="profile-details">
-
-        <div class="detail-item">
-            <p>Register Number</p>
-            <h3>20260001</h3>
-        </div>
-
-        <div class="detail-item">
-            <p>Department</p>
-            <h3>CSE - AIML</h3>
-        </div>
-
-        <div class="detail-item">
-            <p>Academic Year</p>
-            <h3>2nd Year</h3>
-        </div>
-
-        <div class="detail-item">
-            <p>Semester</p>
-            <h3>4th Semester</h3>
-        </div>
-
-        <div class="detail-item">
-            <p>Current CGPA</p>
-            <h3>7.85</h3>
-        </div>
-
-        <div class="detail-item">
-            <p>Assigned Mentor</p>
-            <h3>Faculty Mentor</h3>
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="attendance-section" id="attendance">
-
-    <h2>Attendance Analysis</h2>
-    <p class="attendance-subtitle">
-        Monitor your classroom attendance.
-    </p>
-
-    <div class="attendance-container">
-
-        <div class="attendance-circle">
-            <div class="circle-inner">
-                <h2>82%</h2>
-                <p>Attendance</p>
+            <div class="logo">
+                🎓 Student Support System
             </div>
+
+            <h1>
+                Student Dropout Risk
+                &amp; Academic Support
+            </h1>
+
+            <p>
+                Empowering students through intelligent
+                monitoring and academic guidance.
+            </p>
+
+            <div class="features">
+
+                <div>📊 Academic Performance Monitoring</div>
+
+                <div>🎯 Early Dropout Risk Identification</div>
+
+                <div>📚 Personalized Academic Support</div>
+
+            </div>
+
         </div>
 
-        <div class="attendance-details">
 
-            <div class="attendance-item">
-                <i data-lucide="calendar-days"></i>
-                <div>
-                    <p>Total Classes</p>
-                    <h3>100</h3>
+        <!-- Right Login Section -->
+
+        <div class="right-section">
+
+            <div class="login-card">
+
+                <div class="login-icon">👤</div>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="subtitle">
+                    Please login to your account
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <label for="role">Select User Role</label>
+
+                    <select id="role" required>
+
+                        <option value="">Choose your role</option>
+
+                        <option value="admin">Admin</option>
+
+                        <option value="teacher">Teacher</option>
+
+                        <option value="student">Student</option>
+
+                    </select>
+
+                    <button type="submit">
+                        Login →
+                    </button>
+
+                </form>
+
+                <p id="message"></p>
+
+                <div class="footer">
+                    Student Dropout Risk &amp; Academic Support System
                 </div>
-            </div>
 
-            <div class="attendance-item">
-                <i data-lucide="circle-check"></i>
-                <div>
-                    <p>Classes Attended</p>
-                    <h3 class="present">82</h3>
-                </div>
-            </div>
-
-            <div class="attendance-item">
-                <i data-lucide="circle-x"></i>
-                <div>
-                    <p>Classes Absent</p>
-                    <h3 class="absent">18</h3>
-                </div>
-            </div>
-
-            <div class="attendance-item">
-                <i data-lucide="target"></i>
-                <div>
-                    <p>Minimum Attendance</p>
-                    <h3>75%</h3>
-                </div>
             </div>
 
         </div>
 
     </div>
 
-    <div class="attendance-message">
-        Your attendance is above the minimum requirement.
-        Keep maintaining consistent attendance!
-    </div>
-
-</section>
-
-        <!-- Dashboard Cards -->
-        <section class="dashboard-cards">
-
-            <div class="card">
-                <h3>Attendance</h3>
-                <h2>82%</h2>
-                <p>Overall attendance</p>
-            </div>
-
-            <div class="card">
-                <h3>Academic Score</h3>
-                <h2>76%</h2>
-                <p>Average performance</p>
-            </div>
-
-            <div class="card">
-                <h3>Pending Assignments</h3>
-                <h2>03</h2>
-                <p>Yet to complete</p>
-            </div>
-
-            <div class="card">
-                <h3>Dropout Risk</h3>
-                <h2>Moderate</h2>
-                <p>Sample support assessment</p>
-            </div>
-
-        </section>
-
-        <section class="chart-section" id="performance">
-
-    <div class="chart-card">
-        <h2>Academic Performance</h2>
-        <p>Monthly marks and attendance overview</p>
-
-        <div class="chart-container">
-            <canvas id="performanceChart"></canvas>
-        </div>
-    </div>
-
-</section>
-
-<section class="risk-section" id="risk">
-
-    <div class="risk-card">
-
-        <h2>
-            <i data-lucide="shield-alert"></i>
-            Dropout Risk Analysis
-        </h2>
-
-        <p class="risk-subtitle">
-            Early identification and academic support
-        </p>
-
-        <div class="risk-status">
-            <span>Current Risk Level</span>
-            <span class="risk-badge">Moderate Risk</span>
-        </div>
-
-        <div class="risk-meter">
-            <div class="risk-fill"></div>
-        </div>
-
-        <div class="risk-labels">
-            <span>Low</span>
-            <span>Moderate</span>
-            <span>High</span>
-        </div>
-
-        <h3>Areas for Improvement</h3>
-
-        <ul class="risk-factors">
-            <li>Improve attendance consistency</li>
-            <li>Complete pending assignments</li>
-            <li>Improve academic performance</li>
-        </ul>
-
-        <div class="risk-message">
-            This is a sample assessment.
-            Contact your mentor for personalized academic support.
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="support-section" id="support">
-
-    <h2>Personalized Academic Support</h2>
-    <p class="support-subtitle">
-        Recommended actions to improve your academic journey.
-    </p>
-
-    <div class="support-grid">
-
-        <div class="support-card">
-            <div class="support-icon">
-                <i data-lucide="book-open"></i>
-            </div>
-
-            <h3>Learning Resources</h3>
-            <p>Access study materials and improve your subject knowledge.</p>
-
-            <button class="support-btn">
-                View Resources
-            </button>
-        </div>
-
-        <div class="support-card">
-            <div class="support-icon">
-                <i data-lucide="calendar-check"></i>
-            </div>
-
-            <h3>Attendance Support</h3>
-            <p>Track your attendance and plan your upcoming classes.</p>
-
-            <button class="support-btn">
-                View Attendance
-            </button>
-        </div>
-
-        <div class="support-card">
-            <div class="support-icon">
-                <i data-lucide="message-circle"></i>
-            </div>
-
-            <h3>Mentor Guidance</h3>
-            <p>Connect with your mentor for academic guidance and support.</p>
-
-            <button class="support-btn">
-                Contact Mentor
-            </button>
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="cgpa-section" id="cgpa">
-
-    <h2>CGPA Analysis</h2>
-    <p class="cgpa-subtitle">
-        Track your semester-wise academic progress.
-    </p>
-
-    <div class="cgpa-stats">
-
-        <div class="cgpa-stat">
-            <p>Current CGPA</p>
-            <h2>7.85</h2>
-        </div>
-
-        <div class="cgpa-stat">
-            <p>Previous CGPA</p>
-            <h2>7.40</h2>
-        </div>
-
-        <div class="cgpa-stat">
-            <p>Improvement</p>
-            <h2 class="improvement">+0.45</h2>
-        </div>
-
-    </div>
-
-    <div class="cgpa-chart">
-        <canvas id="cgpaChart"></canvas>
-    </div>
-
-</section>
-
-
-<section class="notification-section" id="notifications">
-
-    <div class="notification-header">
-        <h2>
-            <i data-lucide="bell"></i>
-            Notifications
-        </h2>
-
-        <button id="markAllRead">Mark all as read</button>
-    </div>
-
-    <div class="notification-list">
-
-        <div class="notification-item unread">
-            <div class="notification-icon orange">
-                <i data-lucide="clipboard-list"></i>
-            </div>
-
-            <div class="notification-content">
-                <h3>Assignment Reminder</h3>
-                <p>You have 3 pending assignments.</p>
-                <small>10 minutes ago</small>
-            </div>
-
-            <span class="unread-dot"></span>
-        </div>
-
-        <div class="notification-item unread">
-            <div class="notification-icon green">
-                <i data-lucide="calendar-check"></i>
-            </div>
-
-            <div class="notification-content">
-                <h3>Attendance Update</h3>
-                <p>Your current attendance is 82%.</p>
-                <small>1 hour ago</small>
-            </div>
-
-            <span class="unread-dot"></span>
-        </div>
-
-        <div class="notification-item unread">
-            <div class="notification-icon purple">
-                <i data-lucide="message-circle"></i>
-            </div>
-
-            <div class="notification-content">
-                <h3>Mentor Message</h3>
-                <p>Academic guidance session is available.</p>
-                <small>2 hours ago</small>
-            </div>
-
-            <span class="unread-dot"></span>
-        </div>
-
-        <div class="notification-item unread">
-            <div class="notification-icon blue">
-                <i data-lucide="trending-up"></i>
-            </div>
-
-            <div class="notification-content">
-                <h3>CGPA Improvement</h3>
-                <p>Your CGPA has improved from 7.40 to 7.85.</p>
-                <small>Yesterday</small>
-            </div>
-
-            <span class="unread-dot"></span>
-        </div>
-
-    </div>
-
-</section>
-
-    </main>
-
-    <script src="script.js"></script>
+    <script src="js/login.js"></script>
 
 </body>
 </html>
