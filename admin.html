@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack AI | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>EduTrack AI</h2>
+            <p>Admin Control Center</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#students">
+                <i data-lucide="users"></i>
+                Student Directory
+            </a>
+
+            <a href="#risk-analytics">
+                <i data-lucide="pie-chart"></i>
+                Risk Analytics
+            </a>
+
+            <a href="#departments">
+                <i data-lucide="building-2"></i>
+                Department Stats
+            </a>
+
+            <a href="#predictor">
+                <i data-lucide="cpu"></i>
+                Risk Predictor
+            </a>
+
+            <a href="#interventions">
+                <i data-lucide="clipboard-check"></i>
+                Interventions
+            </a>
+
+            <a href="#notifications">
+                <i data-lucide="bell"></i>
+                Alerts &amp; Logs
+            </a>
+
+            <a href="login-complete.html" class="nav-logout">
+                <i data-lucide="log-out"></i>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <h2>Admin Dashboard</h2>
+
+            <div class="topbar-actions">
+                <button class="notification-bell" id="notificationBell" aria-label="View alerts">
+                    <i data-lucide="bell"></i>
+                    <span id="notificationCount">4</span>
+                </button>
+
+                <div class="profile">
+                    <i data-lucide="shield-check"></i>
+                    Administrator
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome" id="dashboard">
+            <h1>Welcome, Administrator!</h1>
+            <p>Monitor institution-wide student retention, dropout risk trends, and mentor interventions.</p>
+        </section>
+
+        <!-- KPI Summary Cards -->
+        <section class="dashboard-cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <h2 id="kpiTotalStudents">1,240</h2>
+                <p>Across 5 departments</p>
+            </div>
+
+            <div class="card kpi-danger">
+                <h3>High Risk Students</h3>
+                <h2 id="kpiHighRisk">86</h2>
+                <p>6.9% need urgent support</p>
+            </div>
+
+            <div class="card">
+                <h3>Avg. Attendance</h3>
+                <h2 id="kpiAvgAttendance">81.4%</h2>
+                <p>Target minimum: 75%</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Interventions</h3>
+                <h2 id="kpiInterventions">42</h2>
+                <p>Mentor sessions in progress</p>
+            </div>
+        </section>
+
+        <!-- Student Directory & Risk Table -->
+        <section class="admin-panel" id="students">
+            <div class="panel-header">
+                <div>
+                    <h2>Student Directory &amp; Risk Monitor</h2>
+                    <p class="panel-subtitle">Search, filter, and review individual student risk profiles.</p>
+                </div>
+
+                <div class="panel-actions">
+                    <button class="btn-secondary" id="exportCsvBtn">
+                        <i data-lucide="download"></i>
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="studentSearch" placeholder="Search by name or register number...">
+                </div>
+
+                <select id="deptFilter" aria-label="Filter by department">
+                    <option value="all">All Departments</option>
+                    <option value="CSE - AIML">CSE - AIML</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="IT">IT</option>
+                    <option value="MECH">MECH</option>
+                </select>
+
+                <select id="riskFilter" aria-label="Filter by risk level">
+                    <option value="all">All Risk Levels</option>
+                    <option value="High">High Risk</option>
+                    <option value="Moderate">Moderate Risk</option>
+                    <option value="Low">Low Risk</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Reg. No</th>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th>Attendance</th>
+                            <th>CGPA</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Populated by admin.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="studentCountLabel">Showing 0 students</span>
+            </div>
+        </section>
+
+        <!-- Risk Analytics Charts -->
+        <section class="admin-charts-grid" id="risk-analytics">
+            <div class="chart-card">
+                <h2>Dropout Risk Distribution</h2>
+                <p>Current cohort breakdown by risk category</p>
+                <div class="chart-container">
+                    <canvas id="riskDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Cohort Performance &amp; Attendance</h2>
+                <p>Monthly institution-wide averages</p>
+                <div class="chart-container">
+                    <canvas id="cohortTrendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Department Stats -->
+        <section class="admin-panel" id="departments">
+            <div class="panel-header">
+                <div>
+                    <h2>Department-wise Risk Breakdown</h2>
+                    <p class="panel-subtitle">Compare high-risk student counts and average CGPA across departments.</p>
+                </div>
+            </div>
+
+            <div class="chart-container dept-chart-box">
+                <canvas id="departmentChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Interactive ML Risk Predictor -->
+        <section class="admin-panel" id="predictor">
+            <div class="panel-header">
+                <div>
+                    <h2>
+                        <i data-lucide="cpu"></i>
+                        Dropout Risk Predictor
+                    </h2>
+                    <p class="panel-subtitle">Simulate dropout probability using the EduTrack AI model features (Threshold: 60%).</p>
+                </div>
+            </div>
+
+            <div class="predictor-grid">
+                <form id="predictorForm" class="predictor-form">
+                    <div class="form-field">
+                        <label for="predAttendance">Attendance (%)</label>
+                        <input type="number" id="predAttendance" min="0" max="100" value="68" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predAssignments">Assignment Completion (%)</label>
+                        <input type="number" id="predAssignments" min="0" max="100" value="60" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predLms">LMS Logins / Week</label>
+                        <input type="number" id="predLms" min="0" max="50" value="4" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predParticipation">Class Participation (1–5)</label>
+                        <input type="number" id="predParticipation" min="1" max="5" value="2" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predFeeDelay">Fee Delay (Days)</label>
+                        <input type="number" id="predFeeDelay" min="0" max="180" value="15" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predGpa">Previous Semester CGPA</label>
+                        <input type="number" id="predGpa" min="0" max="10" step="0.1" value="6.2" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predCommute">Commute Time (Minutes)</label>
+                        <input type="number" id="predCommute" min="0" max="240" value="45" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predSupport">Academic Support Attended</label>
+                        <select id="predSupport">
+                            <option value="No" selected>No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="predFinancial">Financial Stress Self-Report</label>
+                        <select id="predFinancial">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="support-btn predictor-submit">
+                        Calculate Risk Score
+                    </button>
+                </form>
+
+                <div class="predictor-result">
+                    <div class="risk-status">
+                        <span>Predicted Risk Level</span>
+                        <span class="risk-badge" id="predRiskBadge">Moderate Risk</span>
+                    </div>
+
+                    <div class="pred-score-display">
+                        <h2 id="predProbability">54%</h2>
+                        <p>Estimated Dropout Probability</p>
+                    </div>
+
+                    <div class="risk-meter">
+                        <div class="risk-fill" id="predRiskFill"></div>
+                    </div>
+
+                    <div class="risk-labels">
+                        <span>Low (&lt;40%)</span>
+                        <span>Moderate (40–59%)</span>
+                        <span>High (&ge;60%)</span>
+                    </div>
+
+                    <h3>Key Risk Drivers</h3>
+                    <ul class="risk-factors" id="predDrivers">
+                        <li>Attendance below 75% target</li>
+                        <li>No prior academic support sessions</li>
+                        <li>Moderate fee payment delay</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intervention Management -->
+        <section class="support-section" id="interventions">
+            <h2>Intervention Management</h2>
+            <p class="support-subtitle">Take direct action to support at-risk students across the institution.</p>
+
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i data-lucide="user-plus"></i>
+                    </div>
+                    <h3>Assign Faculty Mentor</h3>
+                    <p>Pair high-risk students with department mentors for weekly progress check-ins.</p>
+                    <button class="support-btn" id="assignMentorBtn">Assign Mentor</button>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i data-lucide="calendar-clock"></i>
+                    </div>
+                    <h3>Schedule Counseling</h3>
+                    <p>Arrange academic or financial aid counseling for flagged students.</p>
+                    <button class="support-btn" id="scheduleCounselingBtn">Schedule Session</button>
+                </div>
+
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i data-lucide="send"></i>
+                    </div>
+                    <h3>Send Attendance Alert</h3>
+                    <p>Notify students and guardians when attendance drops below the 75% threshold.</p>
+                    <button class="support-btn" id="sendAlertBtn">Send Alerts</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications & Alerts -->
+        <section class="notification-section" id="notifications">
+            <div class="notification-header">
+                <h2>
+                    <i data-lucide="bell"></i>
+                    System Alerts &amp; Activity Logs
+                </h2>
+                <button id="markAllRead">Mark all as read</button>
+            </div>
+
+            <div class="notification-list">
+                <div class="notification-item unread">
+                    <div class="notification-icon orange">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>High Risk Flagged — Arjun Mehta (20260014)</h3>
+                        <p>Attendance dropped to 54% with 30 days fee delay. Model risk: 78%.</p>
+                        <small>12 minutes ago</small>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+
+                <div class="notification-item unread">
+                    <div class="notification-icon purple">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Mentor Session Completed</h3>
+                        <p>Dr. Kavitha Rao logged a counseling session for Priya Nair (20260042).</p>
+                        <small>1 hour ago</small>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+
+                <div class="notification-item unread">
+                    <div class="notification-icon blue">
+                        <i data-lucide="bar-chart-3"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Weekly Model Batch Completed</h3>
+                        <p>Logistic Regression scored 1,240 student records using threshold 0.60.</p>
+                        <small>3 hours ago</small>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+
+                <div class="notification-item unread">
+                    <div class="notification-icon green">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h3>Retention Improvement</h3>
+                        <p>CSE - AIML reduced high-risk students by 14% compared to last month.</p>
+                        <small>Yesterday</small>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Student Detail Modal -->
+    <div class="modal-overlay" id="studentModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalStudentName">Student Name</h2>
+                    <p id="modalStudentMeta">Reg. No • Department</p>
+                </div>
+                <button class="modal-close" id="closeModalBtn" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="modal-stats">
+                <div class="detail-item">
+                    <p>Attendance</p>
+                    <h3 id="modalAttendance">82%</h3>
+                </div>
+                <div class="detail-item">
+                    <p>Current CGPA</p>
+                    <h3 id="modalCgpa">7.85</h3>
+                </div>
+                <div class="detail-item">
+                    <p>Risk Probability</p>
+                    <h3 id="modalRiskProb">42%</h3>
+                </div>
+                <div class="detail-item">
+                    <p>Assigned Mentor</p>
+                    <h3 id="modalMentor">Dr. Kavitha Rao</h3>
+                </div>
+            </div>
+
+            <div class="modal-notes">
+                <h4>Risk Factors &amp; Notes</h4>
+                <p id="modalNotes">Consistent performance, minor assignment delays.</p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" id="modalNotifyBtn">Send Warning Alert</button>
+                <button class="support-btn" id="modalInterveneBtn">Log Mentor Intervention</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+

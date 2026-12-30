@@ -1,0 +1,61 @@
+.student-id-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--indigo-700);
+}
+
+.cell-strong {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.cell-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.att-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.att-track {
+  width: 58px;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.att-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.att-fill.ok {
+  background: var(--indigo-600);
+}
+
+.att-fill.low {
+  background: #ef4444;
+}
+
+.mentor-assigned {
+  font-weight: 500;
+  color: var(--navy-800);
+}
+
+.mentor-unassigned {
+  color: var(--danger-text);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.table-count-bar {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+

@@ -1,0 +1,111 @@
+.allocation-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.allocation-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.student-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--navy-900);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.student-link-btn:hover {
+  color: var(--indigo-600);
+  text-decoration: underline;
+}
+
+.mentor-select {
+  min-width: 240px;
+  width: 100%;
+  font-size: 0.83rem;
+}
+
+.mentor-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--indigo-50);
+  color: var(--indigo-700);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.workload-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workload-item {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.workload-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.workload-item-top strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--navy-900);
+}
+
+.workload-item-top span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.workload-track {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.workload-progress {
+  height: 100%;
+  background: var(--indigo-600);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.workload-progress.full {
+  background: #f59e0b;
+}
+
+@media (max-width: 1120px) {
+  .allocation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+

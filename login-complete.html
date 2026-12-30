@@ -383,14 +383,20 @@
 
             // Placeholder until you provide the exact login details / verification rules
             if (role === "student") {
-    showMessage("Opening demo dashboard...", "success");
+                showMessage("Opening student dashboard...", "success");
 
-    setTimeout(() => {
-        window.location.href = "index.html";
-    }, 1000);
-} else {
-    showMessage("Dashboard coming soon!", "error");
-}
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 1000);
+            } else if (role === "admin") {
+                showMessage("Opening admin dashboard...", "success");
+
+                setTimeout(() => {
+                    window.location.href = "admin.html";
+                }, 1000);
+            } else {
+                showMessage("Teacher dashboard coming soon!", "error");
+            }
         });
     </script>
 
